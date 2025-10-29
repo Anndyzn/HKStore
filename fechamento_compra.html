@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fechamento de Compra</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-top: 0;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        img {
+            width: 100px;
+            height: auto;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fechamento de Compra</h1>
+    </header>
+
+    <div class="container">
+        <h2>Resumo da Compra</h2>
+        <p>Obrigado por escolher nossa loja! Abaixo está o resumo da sua compra:</p>
+
+        <ul id="carrinho">
+            <!-- Os itens do carrinho serão exibidos aqui -->
+        </ul>
+
+        <p>Total de Itens: <span id="totalItensCarrinho">0</span></p>
+
+        <p>Total a Pagar: R$ <span id="totalPagar">0.00</span></p>
+
+        <button onclick="voltarParaCarrinho()">Voltar para o Carrinho</button>
+        <button onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+
+    <script>
+        // Função para exibir os itens do carrinho
+        function exibirItensCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const listaCarrinho = document.getElementById('carrinho');
+            let totalPagar = 0;
+
+            listaCarrinho.innerHTML = ''; // Limpa o conteúdo atual da lista
+
+            carrinho.forEach(item => {
+                const listItem = document.createElement('li');
+                
+                // Cria o elemento da imagem
+                const img = document.createElement('img');
+                img.src = item.imagem || 'default-image.png'; // Imagem padrão se não houver imagem
+                
+                // Cria o elemento da descrição
+                const descricao = document.createElement('div');
+                descricao.innerHTML = `
+                    <h3>${item.nome}</h3>
+                    <p>Preço: R$ ${item.preco.toFixed(2)}</p>
+                `;
+                
+                listItem.appendChild(img);
+                listItem.appendChild(descricao);
+                listaCarrinho.appendChild(listItem);
+                
+                totalPagar += parseFloat(item.preco);
+            });
+
+            document.getElementById('totalItensCarrinho').textContent = carrinho.length;
+            document.getElementById('totalPagar').textContent = totalPagar.toFixed(2);
+        }
+
+        // Função para voltar para a página do carrinho
+        function voltarParaCarrinho() {
+            window.location.href = 'carrinho.html';
+        }
+
+        // Função para finalizar a compra
+        function finalizarCompra() {
+            window.location.href = 'dadosfechamento.html'; // Redireciona para a página de dados de fechamento
+        }
+
+        // Carrega os itens do carrinho ao carregar a página
+        window.onload = exibirItensCarrinho;
+    </script>
+</body>
+</html>

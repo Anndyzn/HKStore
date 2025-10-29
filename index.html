@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Eletrônicos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap">
+
+    <style>
+        /* Estilo para o botão "Comprar por WhatsApp" */
+        .btn-comprar-whatsapp {
+            display: inline-block;
+            background-color: #25D366; /* Cor de fundo do botão */
+            color: #fff; /* Cor do texto */
+            text-decoration: none; /* Remove sublinhado */
+            padding: 10px 20px; /* Espaçamento interno */
+            border-radius: 5px; /* Borda arredondada */
+            margin-top: 10px; /* Espaçamento superior */
+            transition: background-color 0.3s ease; /* Transição suave da cor de fundo */
+            border: none; /* Remove a borda */
+            cursor: pointer; /* Muda o cursor ao passar sobre o botão */
+            font-size: 14px; /* Tamanho da fonte */
+        }
+
+        .btn-comprar-whatsapp:hover {
+            background-color: #128C7E; /* Cor de fundo ao passar o mouse */
+        }
+
+        /* Estilo para o slideshow */
+        .slideshow-container {
+            max-width: 950px; /* Ajuste o tamanho da box conforme necessário */
+            position: relative;
+            margin: auto;
+            border: 1px solid #ffffff; /* Adiciona uma borda à box */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Adiciona uma sombra */
+        }
+
+        .mySlides {
+            display: none;
+        }
+
+        /* Estilo para os botões de navegação */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 10px; /* Reduz o tamanho dos botões */
+            margin-top: -15px; /* Centraliza verticalmente */
+            color: rgb(0, 0, 0);
+            font-weight: bold;
+            font-size: 14px; /* Reduz o tamanho da fonte */
+            transition: 0.6s ease;
+            background-color: rgba(255, 255, 255, 0.8); /* Cor de fundo dos botões */
+            border: 1px solid #ccc; /* Adiciona uma borda */
+            border-radius: 3px; /* Borda arredondada */
+            user-select: none;
+        }
+
+        .next {
+            right: 0;
+        }
+
+        /* Estilo para os pontos indicadores */
+        .dot {
+            cursor: pointer;
+            height: 10px; /* Reduz a altura dos pontos */
+            width: 10px; /* Reduz a largura dos pontos */
+            margin: 0 5px; /* Espaçamento entre os pontos */
+            background-color: #000000;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: #717171;
+        }
+
+        /* Estilo para a legenda */
+        .text {
+            color: #333; /* Cor do texto */
+            font-size: 12px; /* Tamanho da fonte */
+            padding: 5px 8px; /* Espaçamento interno */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.8); /* Cor de fundo */
+            border-top: 1px solid #ccc; /* Adiciona uma borda superior */
+        }
+        
+        /* Estilo para o carrinho */
+        .carrinho-container {
+            margin-top: 20px;
+            border-top: 2px solid #333;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .carrinho-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .carrinho-item img {
+            width: 100px;
+            height: auto;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HK STORE</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Página Inicial</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+        <li><a href="contato.html">Contato</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="product">
+        <h2>Bem-vindo a HK Store</h2>
+        <h4>Descubra a experiência que você merece - adquira agora e transforme seus desejos em realidade!</h4>
+    </section>
+
+    <div class="slideshow-container">
+        <!-- Slides -->
+        <div class="mySlides fade">
+            <img src="Pictures/SLIDE1.png" style="width:100%">
+        </div>
+
+        <div class="mySlides fade">
+            <img src="Pictures/SLIDE2.png" style="width:100%">
+        </div>
+
+        <br>
+
+        <!-- Pontos indicadores -->
+        <div style="text-align:center">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </div>
+
+    <section class="products-container">
+        <div class="product-item">
+            <img src="Pictures/download.jpg">
+            <div class="description">
+                <h3>Celular Galaxy S24 Ultra</h3>
+                <p>Celular top de linha com 512GB de armazenamento e 8GB de RAM.</p>
+                <p>Preço: R$ 9.000,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('Celular Galaxy S24 Ultra', 9000, 'Pictures/download.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20Samsung%20S24%20Ultra" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <img src="Pictures/alienware.jpg">
+            <div class="description">
+                <h3>Computador Alienware</h3>
+                <p>13ª geração Intel® Core™ i9-13900K (24-core, cache de 68MB, até 5.8GHz)</p>
+                <p>Windows 11 Home, Português</p>
+                <p>NVIDIA® GeForce® RTX™ 4070 Ti, 12GB GDDR6X</p>
+                <p>32GB DDR5 (2x16GB) 4800MT/s; Expansível até 64GB 5600MT/s (2 slots UDIMM)</p>
+                <p>SSD de 1TB PCIe NVMe M.2</p>
+                <p>Preço: R$ 15.000,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('Computador Alienware', 15000, 'Pictures/alienware.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20Computador%20Alienware" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <img src="Pictures/applevision.jpg">
+            <div class="description">
+                <h3>Apple Vision Pro</h3>
+                <p>Óculos de realidade virtual com 512GB de armazenamento e processadores potentes.</p>
+                <p>Preço: R$ 30.000,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('Apple Vision Pro', 30000, 'Pictures/applevision.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20Apple%20Vision%20Pro" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <img src="Pictures/iphone15promax.jpg">
+            <div class="description">
+                <h3>iPhone 15 Pro Max</h3>
+                <p>256GB de armazenamento</p>
+                <p>Chip A17 Pro revolucionário — Com GPU de categoria Pro</p>
+                <p>Cor: Branco</p>
+                <p>Tela Avançada — Tela Super Retina XDR de 6,7 pol.</p>
+                <p>Preço: R$ 12.000,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('iPhone 15 Pro Max', 12000, 'Pictures/iphone15promax.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20iPhone%2015%20Pro%20Max" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <img src="Pictures/notebookgamer.jpg">
+            <div class="description">
+                <h3>Notebook Gamer Dell</h3>
+                <p>NVIDIA RTX 3050</p>
+                <p>Intel Core i5-13450HX</p>
+                <p>8GB 512GB SSD</p>
+                <p>Tela Full HD 15.6” Windows 11</p>
+                <p>Preço: R$ 6.000,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('Notebook Gamer Dell', 6000, 'Pictures/notebookgamer.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20Notebook%20Gamer%20Dell" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <img src="Pictures/play5.jpg">
+            <div class="description">
+                <h3>PlayStation 5</h3>
+                <p>825GB de armazenamento</p>
+                <p>Jogo Spider Man 2</p>
+                <p>Controle DualSense</p>
+                <p>Preço: R$ 4.500,00</p>
+                <a href="#" class="btn-comprar" onclick="adicionarAoCarrinho('PlayStation 5', 4500, 'Pictures/play5.jpg')">Comprar</a>
+                <a href="https://wa.me/5511997698690?text=Olá,%20gostaria%20de%20comprar%20o%20PlayStation%205" class="btn-comprar-whatsapp">Comprar por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="carrinho-container">
+        <h2>Carrinho</h2>
+        <div id="carrinho"></div>
+        <p id="total"></p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; Todos os direitos reservados</p>
+</footer>
+
+<script>
+    function adicionarAoCarrinho(nomeProduto, precoProduto, imagemProduto) {
+        // Cria um objeto representando o produto
+        const produto = {
+            nome: nomeProduto,
+            preco: precoProduto,
+            imagem: imagemProduto
+        };
+
+        // Verifica se já existe um carrinho no localStorage
+        let carrinho = localStorage.getItem('carrinho');
+        if (!carrinho) {
+            carrinho = []; // Se não existe, cria um novo carrinho vazio
+        } else {
+            carrinho = JSON.parse(carrinho); // Se existe, converte de JSON para objeto
+        }
+
+        // Adiciona o produto ao carrinho
+        carrinho.push(produto);
+
+        // Atualiza o carrinho no localStorage
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+        // Atualiza o visual do carrinho
+        atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+        const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        const carrinhoContainer = document.getElementById('carrinho');
+        const totalElement = document.getElementById('total');
+        let total = 0;
+
+        carrinhoContainer.innerHTML = ''; // Limpa o conteúdo do carrinho
+
+        carrinho.forEach(produto => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'carrinho-item';
+            
+            const imagem = document.createElement('img');
+            imagem.src = produto.imagem;
+            
+            const descricao = document.createElement('div');
+            descricao.innerHTML = `
+                <h3>${produto.nome}</h3>
+                <p>Preço: R$ ${produto.preco.toFixed(2)}</p>
+            `;
+            
+            itemDiv.appendChild(imagem);
+            itemDiv.appendChild(descricao);
+            carrinhoContainer.appendChild(itemDiv);
+
+            total += produto.preco;
+        });
+
+        totalElement.innerHTML = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    // Atualiza o carrinho quando a página carrega
+    window.onload = atualizarCarrinho;
+
+    // Função para o slideshow
+    var slideIndex = 0;
+    var interval; // Variável para armazenar o intervalo do slideshow
+
+    // Inicia o slideshow
+    showSlides();
+
+    function showSlides() {
+        var i;
+        var slides = document.getElementsByClassName("mySlides");
+        var dots = document.getElementsByClassName("dot");
+        
+        // Oculta todos os slides
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+        }
+
+        // Remove a classe "active" de todos os pontos indicadores
+        for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+        
+        // Atualiza o slideIndex
+        slideIndex++;
+
+        if (slideIndex > slides.length) {
+            slideIndex = 1;
+        }
+
+        if (slideIndex < 1) {
+            slideIndex = slides.length;
+        }
+
+        // Exibe o slide atual e define a classe "active" para o ponto indicador correspondente
+        slides[slideIndex - 1].style.display = "block";  
+        dots[slideIndex - 1].className += " active";
+
+        // Limpa o intervalo atual e define um novo intervalo para chamar a função showSlides() novamente após 3.5 segundos
+        clearTimeout(interval);
+        interval = setTimeout(showSlides, 3500);
+    }
+
+    // Função para avançar ou retroceder os slides
+    function plusSlides(n) {
+        slideIndex += n;
+        showSlides();
+    }
+
+    // Função para ir para um slide específico
+    function currentSlide(n) {
+        slideIndex = n;
+        showSlides();
+    }
+</script>
+
+</body>
+</html>

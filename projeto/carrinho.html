@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras</title>
+    <link rel="stylesheet" href="cssCarrinho.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap">
+</head>
+<body>
+    <header>
+        <h1>Carrinho de Compras</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Página Inicial</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="carrinho-container">
+            <h2>Itens no Carrinho</h2>
+            <p>Total de Itens: <span id="totalItensCarrinho">0</span></p>
+            <ul id="carrinho"></ul>
+            <p>Total a Pagar: R$ <span id="totalValorCarrinho">0,00</span></p>
+            <div id="mensagemCarrinhoVazio" style="display: none; color: red;">Seu carrinho está vazio.</div>
+            <button onclick="limparCarrinho()">Limpar Carrinho</button>
+            <button onclick="adicionarMaisItens()">Adicionar Mais Itens</button>
+            <button onclick="verificarCarrinho()">Fechar Compra</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Função para limpar o carrinho
+        function limparCarrinho() {
+            const carrinho = document.getElementById('carrinho');
+            carrinho.innerHTML = ''; // Remove todos os elementos dentro do carrinho
+            // Limpa o localStorage
+            localStorage.removeItem('carrinho');
+            // Atualiza o total de itens e valor no carrinho
+            atualizarTotalItens();
+            atualizarTotalValor();
+        }
+
+        // Função para redirecionar para a página inicial
+        function adicionarMaisItens() {
+            window.location.href = 'index.html';
+        }
+
+        // Função para verificar se o carrinho está vazio antes de prosseguir para o fechamento da compra
+        function verificarCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            if (carrinho.length > 0) {
+                window.location.href = 'fechamento_compra.html';
+            } else {
+                document.getElementById('mensagemCarrinhoVazio').style.display = 'block';
+            }
+        }
+
+        // Função para obter parâmetros da URL
+        function obterParametroDaURL(parametro) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(parametro);
+        }
+
+        // Função para adicionar produto ao carrinho
+        function adicionarProdutoAoCarrinho() {
+            const produto = obterParametroDaURL('produto');
+            if (produto) {
+                const produtos = {
+                    'celular_galaxy_s24_ultra': {
+                        nome: 'Celular Galaxy S24 Ultra',
+                        caracteristicas: '512GB de armazenamento e 8GB de RAM',
+                        preco: 9000.00,
+                        imagem: 'Pictures/download.jpg'
+                    },
+                    'computador_alienware': {
+                        nome: 'Computador Alienware',
+                        caracteristicas: 'Processador Intel Core i9-13900K, Windows 11 Home, NVIDIA GeForce RTX 4070 Ti, 32GB DDR5, SSD de 1TB',
+                        preco: 15000.00,
+                        imagem: 'Pictures/alienware.jpg'
+                    },
+                    'apple_vision_pro': {
+                        nome: 'Apple Vision Pro',
+                        caracteristicas: 'Óculos de realidade virtual 512GB de armazenamento processadores super potentes',
+                        preco: 30000.00,
+                        imagem: 'Pictures/applevision.jpg'
+                    },
+                    'iphone_15_pro_max': {
+                        nome: 'iPhone 15 Pro Max',
+                        caracteristicas: "256GB de armazenamento, Chip A17, Cor: Branca",
+                        preco: 15000.00,
+                        imagem: 'Pictures/iphone15promax.jpg'
+                    },
+                    'notebook_gamer_dell': {
+                        nome: 'Notebook Gamer Dell',
+                        caracteristicas: "Nvidia RTX 3050, Processador I5-13450HX, 8GB RAM, 512GB SSD",
+                        preco: 15000.00,
+                        imagem: 'Pictures/notebookgamer.jpg'
+                    },
+                    'playstation_5': {
+                        nome: 'PlayStation 5',
+                        caracteristicas: "825GB de armazenamento, Jogo Spider Man 2, Controle DualSense",
+                        preco: 4500.00,
+                        imagem: 'Pictures/play5.jpg'
+                    },
+                };
+
+                if (produto in produtos) {
+                    const produtoSelecionado = produtos[produto];
+                    let carrinho = localStorage.getItem('carrinho');
+                    if (!carrinho) {
+                        carrinho = [];
+                    } else {
+                        carrinho = JSON.parse(carrinho);
+                    }
+
+                    carrinho.push(produtoSelecionado);
+                    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+                    exibirItensNoCarrinho();
+                    atualizarTotalItens();
+                    atualizarTotalValor();
+                }
+            }
+        }
+
+        // Função para exibir os itens no carrinho
+        function exibirItensNoCarrinho() {
+            const carrinho = document.getElementById('carrinho');
+            carrinho.innerHTML = ''; // Limpa o conteúdo atual do carrinho
+            const carrinhoItens = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinhoItens.forEach(item => {
+                const novoProduto = document.createElement('li');
+
+                const imagemProduto = document.createElement('img');
+                imagemProduto.src = item.imagem;
+                imagemProduto.alt = item.nome;
+                novoProduto.appendChild(imagemProduto);
+
+                const nomeProduto = document.createElement('p');
+                nomeProduto.textContent = item.nome;
+                novoProduto.appendChild(nomeProduto);
+
+                const caracteristicasProduto = document.createElement('p');
+                caracteristicasProduto.textContent = 'Características: ' + item.caracteristicas;
+                novoProduto.appendChild(caracteristicasProduto);
+
+                const precoProduto = document.createElement('p');
+                precoProduto.textContent = 'Preço: R$ ' + item.preco.toFixed(2);
+                novoProduto.appendChild(precoProduto);
+
+                const botaoRemover = document.createElement('button');
+                botaoRemover.textContent = 'Remover';
+                botaoRemover.onclick = function() {
+                    removerItemDoCarrinho(item);
+                };
+                novoProduto.appendChild(botaoRemover);
+
+                carrinho.appendChild(novoProduto);
+            });
+        }
+
+        // Função para remover um item do carrinho
+        function removerItemDoCarrinho(item) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho = carrinho.filter(produto => produto.nome !== item.nome);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            exibirItensNoCarrinho();
+            atualizarTotalItens();
+            atualizarTotalValor();
+        }
+
+        // Função para atualizar o total de itens no carrinho
+        function atualizarTotalItens() {
+            const totalItensCarrinho = document.getElementById('totalItensCarrinho');
+            const carrinhoItens = JSON.parse(localStorage.getItem('carrinho')) || [];
+            totalItensCarrinho.textContent = carrinhoItens.length;
+        }
+
+        // Função para atualizar o valor total dos itens no carrinho
+        function atualizarTotalValor() {
+            const totalValorCarrinho = document.getElementById('totalValorCarrinho');
+            const carrinhoItens = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const total = carrinhoItens.reduce((sum, item) => sum + item.preco, 0);
+            totalValorCarrinho.textContent = total.toFixed(2);
+        }
+
+        // Chama a função para adicionar produto ao carrinho quando a página carregar
+        window.onload = function() {
+            adicionarProdutoAoCarrinho();
+            exibirItensNoCarrinho();
+            atualizarTotalItens();
+            atualizarTotalValor();
+        };
+    </script>
+</body>
+</html>
